@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<!-- Tells the browser: this is a modern HTML page -->
+<html lang="en">
+
+<!-- HEAD: information about the page. Visitors do not see this part directly. -->
+<head>
+  <!-- Allows special letters, such as Cyrillic, to show correctly -->
+  <meta charset="utf-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- The text on the browser tab -->
+  <title>Nazrin Javadzade</title>
+  <!-- The short text search engines can show -->
+  <meta name="description" content="Home page of Nazrin Javadzade, Management Science student at Goethe University Frankfurt.">
+
+  <!-- CSS: how the page looks -->
+  <style>
+    /* Colours, saved under names so each one can be changed in one place */
+    :root {
+      --pomegranate: #9e1239;
+      --ink: #1d2440;
+      --paper: #ffffff;
+      --mist: #e3eef0;
+      --quiet: #535b75;
+    }
+
+    /* Count padding inside an element's width, which makes sizes predictable */
+    * { box-sizing: border-box; }
+
+    /* Basic text style for the whole page */
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    /* Keeps the content in a centred column with space at the sides */
+    .wrap { max-width: 62rem; margin: 0 auto; padding: 0 1.5rem; }
+
+    /* The large coloured area at the top */
+    header { background: var(--pomegranate); color: white; padding: 5rem 0 3.5rem; }
+
+    /* The greeting. clamp() means: smallest size, flexible size, largest size */
+    h1 {
+      margin: 0;
+      font-size: clamp(2.9rem, 10vw, 7rem);
+      line-height: 1;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+    }
+    /* Puts the greeting on its own line above the name */
+    #greeting { display: block; }
+
+    .intro { max-width: 34rem; margin: 1.75rem 0 2.5rem; font-size: 1.3rem; line-height: 1.45; }
+
+    /* The row of language buttons */
+    .languages { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .languages button {
+      font: inherit;
+      font-size: 1rem;
+      padding: 0.45rem 0.95rem;
+      color: white;
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .languages button:hover { border-color: white; }
+    /* The button of the language that is showing now */
+    .languages button[aria-pressed="true"] { background: white; color: var(--pomegranate); border-color: white; }
+    /* A clear outline for people who move around with the keyboard */
+    .languages button:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--pomegranate); outline-offset: 3px; }
+
+    /* Each section: heading on the left, content on the right */
+    section { display: grid; grid-template-columns: 14rem 1fr; gap: 2rem; padding: 3rem 0; }
+    section + section { border-top: 1px solid #cfd6e0; }
+    h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; letter-spacing: -0.01em; }
+    h3 { margin: 0; font-size: 1.125rem; }
+    p { margin: 0 0 1rem; max-width: 38rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Lists of jobs and studies: the dates sit in their own column */
+    dl { margin: 0; display: grid; grid-template-columns: 9rem 1fr; gap: 1.1rem 1.5rem; }
+    dt { color: var(--quiet); }
+    dd { margin: 0; }
+    dd span { display: block; color: var(--quiet); }
+
+    footer { background: var(--mist); padding: 2.5rem 0; }
+    footer a { color: var(--pomegranate); }
+
+    /* On narrow screens, put everything in one column */
+    @media (max-width: 44rem) {
+      header { padding-top: 3.5rem; }
+      section { grid-template-columns: 1fr; gap: 1.25rem; padding: 2.25rem 0; }
+      dl { grid-template-columns: 1fr; gap: 0; }
+      dd { margin-bottom: 1.25rem; }
+    }
+  </style>
+</head>
+
+<!-- BODY: everything visitors see -->
+<body>
+
+  <header>
+    <div class="wrap">
+      <!-- JavaScript changes the word inside "greeting" when a button is clicked -->
+      <h1><span id="greeting" lang="en">Hello,</span> I’m Nazrin.</h1>
+      <p class="intro">I’m a master’s student in Frankfurt, working where marketing meets data.</p>
+
+      <!-- data-word is the greeting, lang is the language code -->
+      <div class="languages" role="group" aria-label="Choose a greeting language">
+        <button type="button" lang="az" data-word="Salam," aria-pressed="false">Azərbaycanca</button>
+        <button type="button" lang="en" data-word="Hello," aria-pressed="true">English</button>
+        <button type="button" lang="de" data-word="Hallo," aria-pressed="false">Deutsch</button>
+        <button type="button" lang="ru" data-word="Привет," aria-pressed="false">Русский</button>
+        <button type="button" lang="tr" data-word="Merhaba," aria-pressed="false">Türkçe</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section>
+      <h2>What I’m doing now</h2>
+      <div>
+        <p>I study Management Science at Goethe University Frankfurt, in the Marketing Analytics &amp; Information Management track. I’m a DAAD scholarship holder.</p>
+        <p>My current course project looks at restaurants in Philadelphia. I’m using Yelp data to explore what goes together with a satisfied customer, meaning a review of four stars or more.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Where I’ve worked</h2>
+      <!-- dl = a list of pairs: dt is the date, dd is the description -->
+      <dl>
+        <dt>2024 to 2026</dt>
+        <dd><h3>Azercell</h3><span>Junior Specialist, Brand Management</span></dd>
+        <dt>2024</dt>
+        <dd><h3>ADA University</h3><span>Teaching Assistant</span></dd>
+        <dt>2022 to 2023</dt>
+        <dd><h3>Coca-Cola CCI, PASHA Capital and Morpho</h3><span>Early experience during my Bachelor’s</span></dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>What I’ve studied</h2>
+      <dl>
+        <dt>Since 2026</dt>
+        <dd><h3>Goethe University Frankfurt</h3><span>M.Sc. Management Science</span></dd>
+        <dt>2025</dt>
+        <dd><h3>Div Academy</h3><span>Data Science &amp; AI Engineering</span></dd>
+        <dt>2020 to 2024</dt>
+        <dd><h3>ADA University</h3><span>Bachelor of Business Administration</span></dd>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Languages and tools</h2>
+      <div>
+        <p>I speak Azerbaijani, English, Turkish and Russian. My German is at A2 (certificate from IIK Düsseldorf), and I’m learning B1 on my own.</p>
+        <p>I work with Power BI, and I have a basic understanding of Python, SQL, R and machine learning.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>You can find my work on <a href="https://github.com/nazrinjavadzade">my GitHub profile</a>.</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT: what happens when someone clicks -->
+  <script>
+    // Find the greeting word and all the language buttons on the page
+    const greeting = document.getElementById("greeting");
+    const buttons = document.querySelectorAll(".languages button");
+
+    // Go through the buttons one by one
+    buttons.forEach(function (button) {
+      // When this button is clicked, do the following:
+      button.addEventListener("click", function () {
+        // 1. Show this button's greeting word
+        greeting.textContent = button.dataset.word;
+        // 2. Tell screen readers which language the word is in
+        greeting.lang = button.lang;
+        // 3. Mark every button as not selected
+        buttons.forEach(function (other) { other.setAttribute("aria-pressed", "false"); });
+        // 4. Mark the clicked button as selected
+        button.setAttribute("aria-pressed", "true");
+      });
+    });
+  </script>
+</body>
+</html>
